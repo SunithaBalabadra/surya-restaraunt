@@ -6,6 +6,7 @@
   backdrop-filter: blur(6px);
   overflow: hidden;
   padding: 16px 0;
+  margin-top: auto;
 }
 
 .ticker__track {

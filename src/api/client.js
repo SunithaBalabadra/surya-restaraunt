@@ -57,6 +57,20 @@ export function loginUser(payload) {
   })
 }
 
+export function requestPasswordReset(payload) {
+  return request('/auth/forgot-password', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
+}
+
+export function resetPassword(payload) {
+  return request('/auth/reset-password', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
+}
+
 export function getMe(token) {
   return request('/auth/me', { token })
 }

@@ -53,6 +53,8 @@
 .contact__value {
   font-weight: 600;
   font-size: 1rem;
+  overflow-wrap: anywhere;
+  color: var(--text-primary);
 }
 
 .contact__map-cta {
@@ -75,5 +77,32 @@
 @media (max-width: 900px) {
   .contact__inner {
     grid-template-columns: 1fr;
+  }
+
+  .contact__inner {
+    gap: 36px;
+  }
+
+  .contact__map {
+    border-radius: var(--radius-md);
+  }
+}
+
+@media (max-width: 560px) {
+  .contact__list {
+    gap: 18px;
+  }
+
+  .contact__list li {
+    gap: 12px;
+  }
+
+  .contact__value {
+    font-size: 0.95rem;
+  }
+
+  .contact__map-cta {
+    width: 100%;
+    justify-content: center;
   }
 }

@@ -11,7 +11,7 @@
 .hero__media {
   position: absolute;
   inset: 0;
-  background-image: url('https://images.unsplash.com/photo-1582228096960-7f5d2ec4aa8e?q=80&w=1600&auto=format&fit=crop');
+  background-image: url('https://images.unsplash.com/photo-1582228096960-7f5d2ec4aa8e?q=85&w=3840&auto=format&fit=crop');
   background-size: cover;
   background-position: center;
   transform: scale(1.05);
@@ -32,7 +32,7 @@
   position: relative;
   z-index: 2;
   padding-top: 140px;
-  padding-bottom: 80px;
+  padding-bottom: 100px;
 }
 
 .hero__eyebrow {
@@ -77,8 +77,20 @@
 }
 
 @media (max-width: 720px) {
+  .hero {
+    min-height: 760px;
+  }
+
   .hero__content {
-    padding-top: 120px;
-    padding-bottom: 60px;
+    padding-top: 110px;
+    padding-bottom: 72px;
+  }
+
+  .hero__title {
+    font-size: clamp(2.7rem, 14vw, 4.5rem);
+  }
+
+  .hero__tagline {
+    font-size: 1rem;
   }
 }

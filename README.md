@@ -14,8 +14,8 @@ MERN Stack Developer Intern technical assessment (SURYA Group of Companies).
 - **React 18** (Vite) — component-based UI
 - **Redux Toolkit + React-Redux** — global state for cart, theme (dark/light),
   and authentication (user, login token)
-- **React Router v6** — routing for Home, Login, Register, Profile / My
-  Orders, and Order Confirmation
+- **React Router v6** — routing for Home, Login, Register, password recovery,
+  Profile / My Orders, and Order Confirmation
 - **HTML5 / CSS3** — semantic markup, CSS custom properties for theming
 
 **Backend**
@@ -75,6 +75,9 @@ Requires Node.js 18+.
   (optional), password. Passwords are hashed with bcrypt before storing.
 - **Log In** (`/login`) returns a token that's kept in the browser and
   attached to future requests.
+- **Forgot password** (`/forgot-password`) creates a reset link valid for 15
+  minutes. The demo returns the link on screen; production should deliver it
+  through an email provider.
 - **Checkout requires login.** If you try to check out while logged out,
   you're sent to `/login` and brought straight back to finish the order.
 - **Profile page** (`/profile`, click the account icon → "My Orders" once
@@ -115,6 +118,8 @@ it's optional.
 | GET    | `/api/health`            | –    | Health check                                  |
 | POST   | `/api/auth/register`     | –    | Create an account — `{ name, email, password, phone? }` |
 | POST   | `/api/auth/login`        | –    | Log in — `{ email, password }` → `{ token, user }` |
+| POST   | `/api/auth/forgot-password` | – | Create a 15-minute password reset link — `{ email }` |
+| POST   | `/api/auth/reset-password` | – | Set a new password — `{ token, password }` |
 | GET    | `/api/auth/me`           | ✅   | Current user profile                          |
 | GET    | `/api/dishes`            | –    | All dishes (optional `?category=`)            |
 | GET    | `/api/dishes/:id`        | –    | Single dish                                   |

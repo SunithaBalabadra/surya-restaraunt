@@ -110,6 +110,18 @@ ul {
   padding: 0 24px;
 }
 
+@media (max-width: 560px) {
+  .container {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .btn {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
 .eyebrow {
   font-family: var(--font-mono);
   font-size: 0.78rem;

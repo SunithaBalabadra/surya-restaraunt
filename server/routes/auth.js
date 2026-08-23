@@ -1,6 +1,14 @@
 import { Router } from 'express'
 import bcrypt from 'bcryptjs'
-import { findUserByEmail, createUser, toPublicUser } from '../data/store.js'
+import crypto from 'crypto'
+import {
+  findUserByEmail,
+  createUser,
+  toPublicUser,
+  setPasswordResetToken,
+  findUserByResetToken,
+  updateUserPassword,
+} from '../data/store.js'
 import { signToken, protect } from '../middleware/auth.js'
 
 const router = Router()
@@ -57,6 +65,49 @@ router.post('/login', async (req, res) => {
   } catch (err) {
     console.error(err)
     res.status(500).json({ error: 'Could not log in.' })
+  }
+})
+
+// POST /api/auth/forgot-password — { email }
+router.post('/forgot-password', (req, res) => {
+  const email = req.body?.email
+  if (!email || !/^\S+@\S+\.\S+$/.test(email)) {
+    return res.status(400).json({ error: 'A valid email is required.' })
+  }
+
+  const user = findUserByEmail(email)
+  if (!user) {
+    return res.json({ message: 'If an account exists, a reset link has been created.' })
+  }
+
+  const resetToken = crypto.randomBytes(32).toString('hex')
+  const resetTokenExpiresAt = new Date(Date.now() + 15 * 60 * 1000).toISOString()
+  setPasswordResetToken(email, resetToken, resetTokenExpiresAt)
+
+  // This URL is returned for local/demo deployments. Connect an email provider here in production.
+  const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173'
+  res.json({
+    message: 'Reset link created. It expires in 15 minutes.',
+    resetUrl: `${frontendUrl}/reset-password?token=${resetToken}`,
+  })
+})
+
+// POST /api/auth/reset-password — { token, password }
+router.post('/reset-password', async (req, res) => {
+  try {
+    const { token, password } = req.body || {}
+    if (!token || !password || password.length < 6) {
+      return res.status(400).json({ error: 'A valid reset token and password of at least 6 characters are required.' })
+    }
+
+    const user = findUserByResetToken(token)
+    if (!user) return res.status(400).json({ error: 'This reset link is invalid or has expired.' })
+
+    await updateUserPassword(user.id, await bcrypt.hash(password, 10))
+    res.json({ message: 'Your password has been reset. You can now log in.' })
+  } catch (err) {
+    console.error(err)
+    res.status(500).json({ error: 'Could not reset password.' })
   }
 })
 

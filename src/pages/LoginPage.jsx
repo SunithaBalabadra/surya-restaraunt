@@ -70,6 +70,8 @@ export default function LoginPage() {
             {fieldErrors.password && <em className="auth-field__error">{fieldErrors.password}</em>}
           </label>
 
+          <p className="auth-card__forgot"><Link to="/forgot-password">Forgot password?</Link></p>
+
           {error && <p className="auth-card__error">{error}</p>}
 
           <button type="submit" className="btn btn-primary auth-card__submit" disabled={status === 'loading'}>

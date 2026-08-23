@@ -47,6 +47,37 @@ export function createUser({ name, email, phone, passwordHash }) {
   return user
 }
 
+export function setPasswordResetToken(email, resetToken, resetTokenExpiresAt) {
+  const db = readDb()
+  const user = db.users.find((entry) => entry.email === email.toLowerCase().trim())
+  if (!user) return null
+
+  user.resetToken = resetToken
+  user.resetTokenExpiresAt = resetTokenExpiresAt
+  writeDb(db)
+  return user
+}
+
+export function findUserByResetToken(resetToken) {
+  const db = readDb()
+  return db.users.find((user) => (
+    user.resetToken === resetToken &&
+    user.resetTokenExpiresAt > new Date().toISOString()
+  )) || null
+}
+
+export function updateUserPassword(userId, passwordHash) {
+  const db = readDb()
+  const user = db.users.find((entry) => entry.id === userId)
+  if (!user) return null
+
+  user.passwordHash = passwordHash
+  delete user.resetToken
+  delete user.resetTokenExpiresAt
+  writeDb(db)
+  return user
+}
+
 export function toPublicUser(user) {
   return {
     id: user.id,
