@@ -95,3 +95,32 @@
     font-size: 1rem;
   }
 }
+
+@media (max-width: 480px) and (orientation: portrait) {
+  .hero {
+    min-height: 760px;
+  }
+
+  .hero__content {
+    padding-top: 126px;
+    padding-bottom: 72px;
+  }
+
+  .hero__eyebrow {
+    font-size: 0.68rem;
+    line-height: 1.5;
+  }
+
+  .hero__title {
+    font-size: clamp(2.5rem, 13vw, 3.8rem);
+    margin-top: 14px;
+  }
+
+  .hero__tagline {
+    margin-top: 20px;
+  }
+
+  .hero__actions {
+    margin-top: 30px;
+  }
+}
