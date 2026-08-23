@@ -28,7 +28,7 @@
   );
 }
 
-.hero__content {
+.hero .hero__content {
   position: relative;
   z-index: 2;
   padding-top: 140px;
@@ -82,7 +82,7 @@
     min-height: 780px;
   }
 
-  .hero__content {
+  .hero .hero__content {
     padding-top: 148px;
     padding-bottom: 86px;
   }
@@ -101,7 +101,7 @@
     min-height: 760px;
   }
 
-  .hero__content {
+  .hero .hero__content {
     padding-top: 126px;
     padding-bottom: 72px;
   }
