@@ -69,6 +69,20 @@ labeled, color-coded logs.
 
 Requires Node.js 18+.
 
+### Deploying the API for Netlify
+
+Netlify hosts the Vite frontend, but it does not run the Express server in
+`server/`. Deploy the backend separately on Render using the included
+`render.yaml`, then add this Netlify environment variable and redeploy:
+
+```text
+VITE_API_URL=https://your-render-service.onrender.com/api
+```
+
+Set `FRONTEND_URL` on Render to your Netlify site URL. Without this API
+deployment and environment variable, login, orders, and password recovery
+cannot work on the live site.
+
 ## How Login & My Orders Work
 
 - **Sign Up** (`/register`) creates an account — name, email, phone
