@@ -1,0 +1,68 @@
+export const categories = ['All', 'Starters', 'Mains', 'Breads & Rice', 'Desserts']
+
+export const dishes = [
+  {
+    id: 'd1',
+    name: 'Tandoori Paneer Tikka',
+    category: 'Starters',
+    description: 'Charred cottage cheese cubes marinated in smoked chili and yogurt.',
+    price: 249,
+    image: 'https://images.unsplash.com/photo-1781332143834-19a40f746cd9?q=80&w=600&auto=format&fit=crop',
+  },
+  {
+    id: 'd2',
+    name: 'Dragon Chicken',
+    category: 'Starters',
+    description: 'Wok-tossed chicken in a sweet-spicy Indo-Chinese glaze.',
+    price: 279,
+    image: 'https://images.unsplash.com/photo-1603122876935-13e7f40c3984?q=80&w=600&auto=format&fit=crop',
+  },
+  {
+    id: 'd3',
+    name: 'Butter Chicken',
+    category: 'Mains',
+    description: 'Slow-simmered tomato-butter gravy, finished with cream.',
+    price: 329,
+    image: 'https://images.unsplash.com/photo-1742599361498-79824d24e355?q=80&w=600&auto=format&fit=crop',
+  },
+  {
+    id: 'd4',
+    name: 'Margherita Wood-fired Pizza',
+    category: 'Mains',
+    description: 'San Marzano tomato, fresh mozzarella, torn basil, olive oil.',
+    price: 359,
+    image: 'https://images.unsplash.com/photo-1690915475862-336b65f571a3?q=80&w=600&auto=format&fit=crop',
+  },
+  {
+    id: 'd5',
+    name: 'Kung Pao Noodles',
+    category: 'Mains',
+    description: 'Hand-pulled noodles, peanuts, dried chili, spring onion.',
+    price: 289,
+    image: 'https://images.unsplash.com/photo-1771694583810-db9568dc9b8d?q=80&w=600&auto=format&fit=crop',
+  },
+  {
+    id: 'd6',
+    name: 'Garlic Butter Naan',
+    category: 'Breads & Rice',
+    description: 'Tandoor-baked naan brushed with roasted garlic butter.',
+    price: 79,
+    image: 'https://images.unsplash.com/photo-1781332146569-9c5093bc2ca5?q=80&w=600&auto=format&fit=crop',
+  },
+  {
+    id: 'd7',
+    name: 'Hyderabadi Vegetable Biryani',
+    category: 'Breads & Rice',
+    description: 'Layered basmati rice, saffron, slow-dum cooked with vegetables.',
+    price: 269,
+    image: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?q=80&w=600&auto=format&fit=crop',
+  },
+  {
+    id: 'd8',
+    name: 'Gulab Jamun',
+    category: 'Desserts',
+    description: 'Warm milk dumplings soaked in cardamom-rose syrup.',
+    price: 119,
+    image: 'https://images.unsplash.com/photo-1690369642866-3f9143af0a89?q=80&w=600&auto=format&fit=crop',
+  },
+]

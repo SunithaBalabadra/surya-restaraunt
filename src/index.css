@@ -1,0 +1,211 @@
+/* ============================================
+   SURYA Multicuisine Restaurant — Design Tokens
+   Theme: "Spice Market" — warm, bold, tactile
+   ============================================ */
+
+:root {
+  /* Light theme (default) */
+  --color-ink: #1c1410;
+  --color-ivory: #fbf3e7;
+  --color-ivory-dim: #f2e8d8;
+  --color-turmeric: #e8a33d;
+  --color-turmeric-dim: #cf8f2f;
+  --color-chili: #c1442e;
+  --color-chili-dim: #a83a26;
+  --color-curry: #4b6043;
+  --color-maroon: #5c1a1b;
+
+  --bg-page: var(--color-ivory);
+  --bg-surface: #ffffff;
+  --bg-inverse: var(--color-ink);
+  --text-primary: var(--color-ink);
+  --text-inverse: var(--color-ivory);
+  --text-muted: #6b5d52;
+  --border-soft: rgba(28, 20, 16, 0.12);
+  --accent: var(--color-chili);
+  --accent-2: var(--color-turmeric);
+
+  --shadow-card: 0 6px 24px rgba(28, 20, 16, 0.12);
+  --shadow-lift: 0 14px 40px rgba(28, 20, 16, 0.2);
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Work Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 14px;
+  --radius-lg: 28px;
+
+  --container-w: 1180px;
+  --section-pad: clamp(60px, 9vw, 120px);
+}
+
+[data-theme='dark'] {
+  --bg-page: #14100d;
+  --bg-surface: #1f1812;
+  --bg-inverse: var(--color-ivory);
+  --text-primary: var(--color-ivory);
+  --text-inverse: var(--color-ink);
+  --text-muted: #b8a894;
+  --border-soft: rgba(251, 243, 231, 0.14);
+  --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.4);
+  --shadow-lift: 0 14px 40px rgba(0, 0, 0, 0.55);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  transition: background-color 0.35s ease, color 0.35s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  margin: 0;
+  line-height: 1.08;
+  font-weight: 600;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-w);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.section-heading {
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  margin-top: 10px;
+  max-width: 640px;
+}
+
+.section-sub {
+  color: var(--text-muted);
+  max-width: 560px;
+  margin-top: 14px;
+  font-size: 1.02rem;
+}
+
+.data-source-note {
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  padding: 14px 28px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 2px solid transparent;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--color-turmeric);
+  outline-offset: 3px;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: var(--color-chili);
+  color: #fff;
+  box-shadow: var(--shadow-card);
+}
+
+.btn-primary:hover {
+  background: var(--color-chili-dim);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: currentColor;
+  color: var(--text-primary);
+}
+
+.btn-ghost:hover {
+  background: var(--text-primary);
+  color: var(--bg-page);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Scroll reveal utility, toggled by useReveal hook */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 720px) {
+  .section-heading {
+    font-size: 1.7rem;
+  }
+}

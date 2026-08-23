@@ -1,0 +1,89 @@
+.offers {
+  padding: var(--section-pad) 0;
+  background: var(--color-maroon);
+  color: var(--color-ivory);
+}
+
+.offers__eyebrow {
+  color: var(--color-turmeric);
+}
+
+.offers__heading {
+  color: var(--color-ivory);
+}
+
+.offers__grid {
+  margin-top: 44px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+
+.offer-card {
+  position: relative;
+  background: rgba(251, 243, 231, 0.06);
+  border: 1px solid rgba(251, 243, 231, 0.18);
+  border-radius: var(--radius-md);
+  padding: 34px 26px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.offer-card h3 {
+  font-size: 1.25rem;
+  color: var(--color-ivory);
+  padding-right: 90px;
+}
+
+.offer-card__detail {
+  color: rgba(251, 243, 231, 0.75);
+  font-size: 0.94rem;
+}
+
+.offer-card__validity {
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-turmeric);
+}
+
+.offer-card__stamp {
+  position: absolute;
+  top: -14px;
+  right: 20px;
+  background: var(--color-turmeric);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 10px 14px;
+  border-radius: 50%;
+  border: 2px dashed rgba(28, 20, 16, 0.35);
+  transform: rotate(8deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 84px;
+  height: 84px;
+  box-shadow: var(--shadow-card);
+}
+
+@media (max-width: 980px) {
+  .offers__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .offer-card__stamp {
+    position: static;
+    margin-bottom: 12px;
+    transform: rotate(-4deg);
+  }
+
+  .offer-card h3 {
+    padding-right: 0;
+  }
+}
